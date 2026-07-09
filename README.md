@@ -3,13 +3,18 @@
 ## Descripción del ejercicio
 
 Este ejercicio consiste en desplegar una base de datos MySQL dentro de un contenedor 
-Docker, crear en ella la tabla `sales` a partir del script proporcionado, e insertar 
-los datos de ejemplo. A partir de esa tabla se resuelven 4 consultas SQL: obtención 
-de categorías y subcategorías de producto, filtrado de subcategorías por letra inicial, 
-cálculo del total de unidades vendidas, y cálculo del total de unidades vendidas en el 
-continente americano.
+Docker y, sobre ella, crear la tabla `sales` a partir del script proporcionado, 
+insertando los datos de ejemplo incluidos. A continuación, se resuelven 4 consultas 
+SQL sobre esa tabla: obtención de las columnas de categoría y subcategoría de producto, 
+filtrado de subcategorías que empiezan por la letra "C", cálculo de la cantidad total 
+de unidades vendidas, y cálculo de las unidades totales vendidas en el continente 
+americano.
 
-## Script SQL completo
+## 1. Base de datos MySQL en Docker
+
+Contenedor MySQL desplegado con:
+
+## 2. Creación de la tabla `sales`
 
 ```sql
 CREATE DATABASE sales_db;
@@ -51,13 +56,13 @@ INSERT INTO sales (
 ('2024-01-24', 'Frozen', 'Frozen Pizza', 'Australia', 'AU', 'Oceania', 'Melbourne', 165);
 ```
 
-## Script 1: Categoría y subcategoría de todos los productos
+## 3. Script SQL 1: categoría y subcategoría de todos los productos
 
 ```sql
 SELECT food_category, food_subcategory FROM sales;
 ```
 
-## Script 2: Subcategorías que empiezan por "C"
+## 4. Script SQL 2: subcategorías que empiezan por "C"
 
 ```sql
 SELECT DISTINCT food_subcategory FROM sales WHERE food_subcategory LIKE 'C%';
@@ -65,7 +70,7 @@ SELECT DISTINCT food_subcategory FROM sales WHERE food_subcategory LIKE 'C%';
 
 **Resultado:** Carrots, Cheese, Croissants, Chicken, Chips, Chocolate
 
-## Script 3: Cantidad total de unidades vendidas
+## 5. Script SQL 3: cantidad total de unidades vendidas
 
 ```sql
 SELECT SUM(unit_sales) AS total_unidades_vendidas FROM sales;
@@ -73,7 +78,7 @@ SELECT SUM(unit_sales) AS total_unidades_vendidas FROM sales;
 
 **Resultado:** `3885`
 
-## Script 4: Unidades totales del continente americano
+## 6. Script SQL 4: unidades totales del continente americano
 
 ```sql
 SELECT SUM(unit_sales) AS total_america FROM sales WHERE continent LIKE '%America%';
